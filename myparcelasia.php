@@ -189,7 +189,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
             }
 
             public function admin_notices() {
-                if(!empty($_GET)) {
+                if ( isset( $_GET['custom_msg'] ) ) {
                     if ( $_GET['custom_msg'] == 'already_generate' ) {
                         ?>
                         <div class="notice notice-info is-dismissible">
