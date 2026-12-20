@@ -222,9 +222,9 @@ if ( ! class_exists( 'WC_MPA_Shipping_Method' ) ) {
         MPA_Shipping_API::init();
         $i=0;
         $weight=0;
-        $volumetric=0;
 
-        foreach ($items as $item) {      
+        foreach ($items as $item) {
+          $volumetric = 0;
           if (is_numeric($items[$i]['width']) && is_numeric($items[$i]['length']) && is_numeric($items[$i]['height'])) {
             $vol = $items[$i]['height'] * $items[$i]['width'] * $items[$i]['length'];
             $volumetric = number_format($vol / 5000, 2, '.', '');
@@ -286,6 +286,10 @@ if ( ! class_exists( 'WC_MPA_Shipping_Method' ) ) {
     * @return number
     */
     protected function dimensionToCm( $length ) {
+        if ( ! is_numeric( $length ) ) {
+            return $length;
+        }
+
         $dimension_unit = get_option('woocommerce_dimension_unit');
         // convert other units into cm
         // $length = double($length);
